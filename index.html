@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,17 +6,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pruthvi's Portfolio</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
     <header>
-<h2>Pruthvi N U<span></span></h2>
-<nav>
-<a href="#about">About</a>
-<a href="#skills">Skills</a>
-<a href="#projects">Projects</a>
-<a href="#contact">Contact</a>
- </nav>
-</header>
+        <h2>Pruthvi N.U</h2>
+        <button class="menu-btn" id="menu-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+            ☰
+        </button>
+        <nav id="nav-menu">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
     <section id="about" class="about">
         <div class="intro">
             <h1>Hello, I'm <span>Pruthvi N.U</span></h1>
@@ -26,59 +33,57 @@
                 I am learning web development and improving
                 my programming skills.
             </p>
-
-            <a href="#projects" class="btn">View My Projects</a>
+            <a href="#projects" class="btn">
+                View My Projects
+            </a>
         </div>
-
         <div class="profile">
             <img src="pruthvi.jpeg" alt="My Profile Photo">
         </div>
-
     </section>
-
-    <!-- Skills Section -->
     <section id="skills">
         <h2>My Skills</h2>
-
         <div class="skills">
             <div>HTML</div>
             <div>CSS</div>
             <div>JavaScript</div>
-            <div>Java</div>
-            <div>MySQL</div>
             <div>Git & GitHub</div>
         </div>
+
     </section>
     <section id="projects">
-        <h2>My Projects</h2>
-        <div class="projects">
-            <div class="card">
-                <h3>CarbonWise-AI</h3>
-                <p>An AI-based environmental project.</p>
-                <a href="#">View Project</a>
-            </div>
-            <div class="card">
-                <h3>Find Your People</h3>
-                <p>A platform to connect people by their interests.</p>
-                <a href="#">View Project</a>
-            </div>
-            <div class="card">
-                <h3>Hospital Management System</h3>
-                <p>A Java and MySQL based project.</p>
-                <a href="#">View Project</a>
-            </div>
 
+        <h2>My Projects</h2>
+        <div class="filters">
+            <button class="filter-btn active" data-filter="All">
+                All
+            </button>
+            <button class="filter-btn" data-filter="HTML/CSS">
+                HTML/CSS
+            </button>
+
+            <button class="filter-btn" data-filter="JavaScript">
+                JavaScript
+            </button>
+
+        </div>
+
+        <div class="projects" id="project-list">
         </div>
     </section>
 
-    <!-- Contact Section -->
     <section id="contact">
         <h2>Contact Me</h2>
-        <p>Email: pruthvinu20@gmail.com</p>
+        <p>
+            Email:
+            <a href="mailto:pruthvinu20@gmail.com">
+                pruthvinu20@gmail.com
+            </a>
+        </p>
+
     </section>
     <footer>
         <p>© 2026 Pruthvi N.U. All Rights Reserved.</p>
     </footer>
-
 </body>
 </html>

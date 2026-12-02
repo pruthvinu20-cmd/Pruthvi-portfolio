@@ -1,20 +1,17 @@
 
-/* General Styling */
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-
+html {
+    scroll-behavior: smooth;
+}
 body {
     background-color: #0b1020;
     color: white;
     font-family: Arial, sans-serif;
 }
-
-/* Navigation */
-
 header {
     display: flex;
     justify-content: space-between;
@@ -23,7 +20,7 @@ header {
     background-color: #11182b;
 }
 
-header h2 span {
+header h2 {
     color: #a78bfa;
 }
 
@@ -36,9 +33,14 @@ nav a {
 nav a:hover {
     color: #22d3ee;
 }
-
-/* About Section */
-
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
 .about {
     display: flex;
     align-items: center;
@@ -70,9 +72,6 @@ nav a:hover {
     line-height: 1.7;
     margin-bottom: 25px;
 }
-
-/* Button */
-
 .btn {
     display: inline-block;
     background-color: #8b5cf6;
@@ -81,13 +80,10 @@ nav a:hover {
     border-radius: 5px;
     text-decoration: none;
 }
-
 .btn:hover {
     background-color: #22d3ee;
     color: #0b1020;
 }
-
-/* Profile Photo */
 
 .profile img {
     width: 220px;
@@ -97,17 +93,13 @@ nav a:hover {
     object-fit: cover;
 }
 
-/* Skills */
-
 section {
     padding: 50px 10%;
 }
-
 section h2 {
     text-align: center;
     margin-bottom: 30px;
 }
-
 .skills {
     display: flex;
     justify-content: center;
@@ -121,84 +113,133 @@ section h2 {
     padding: 15px 25px;
     border-radius: 8px;
 }
-
-/* Projects */
-
-.projects {
+.filters {
     display: flex;
-    gap: 20px;
+    justify-content: center;
     flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+.filter-btn {
+    background-color: #171f35;
+    color: white;
+    border: 1px solid #a78bfa;
+    padding: 10px 18px;
+    border-radius: 5px;
+    cursor: pointer;
 }
 
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: #8b5cf6;
+    color: white;
+}
+.projects {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
 .card {
     background-color: #171f35;
     border: 1px solid #343d57;
     padding: 25px;
     border-radius: 10px;
-    flex: 1;
-    min-width: 200px;
+    transition: transform 0.3s;
 }
-
+.card:hover {
+    transform: translateY(-5px);
+}
 .card h3 {
     color: #22d3ee;
     margin-bottom: 15px;
 }
-
 .card p {
     color: #c4c8d5;
     margin-bottom: 20px;
     line-height: 1.5;
 }
-
 .card a {
     color: #a78bfa;
     text-decoration: none;
 }
-
 .card a:hover {
     color: #22d3ee;
 }
-
-/* Contact */
-
 #contact {
     text-align: center;
     color: #c4c8d5;
 }
-
-/* Footer */
-
+#contact a {
+    color: #a78bfa;
+    text-decoration: none;
+}
 footer {
     background-color: #11182b;
     text-align: center;
     padding: 20px;
     color: #c4c8d5;
 }
+@media (max-width: 900px) {
 
-/* Mobile Screen */
+    .projects {
+        grid-template-columns: repeat(2, 1fr);
+    }
 
+}
 @media (max-width: 600px) {
 
     header {
+        position: relative;
+        padding: 20px 6%;
+    }
+  .menu-btn {
+        display: block;
+    }
+    nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #11182b;
+        padding: 20px;
+        z-index: 10;
+    }
+    nav.open {
+        display: flex;
         flex-direction: column;
-        gap: 15px;
+        gap: 20px;
     }
 
     nav a {
-        margin: 5px;
-        font-size: 13px;
+        margin: 0;
     }
-
     .about {
         flex-direction: column-reverse;
         text-align: center;
+        padding: 50px 6%;
     }
 
     .intro h1 {
         font-size: 30px;
     }
 
-    .projects {
-        flex-direction: column;
+    .profile img {
+        width: 180px;
+        height: 180px;
     }
+
+
+    section {
+        padding: 40px 6%;
+    }
+
+    .projects {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        width: 100%;
+    }
+
 }

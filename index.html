@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pruthvi N.U. - Computer Science Engineering student portfolio.">
     <title>Pruthvi's Portfolio</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
@@ -10,20 +11,16 @@
 <body>
     <header>
         <h2>Pruthvi N.U</h2>
-
         <div class="header-actions">
             <button id="theme-toggle" class="theme-btn" type="button" aria-label="Switch to light mode">
                 ☀️ Light Mode
             </button>
-
-            <button class="menu-btn" id="menu-btn"
-                aria-label="Open navigation menu"
-                aria-expanded="false">
+            <button class="menu-btn" id="menu-btn" type="button"
+                aria-label="Open navigation menu" aria-expanded="false">
                 ☰
             </button>
         </div>
-
-        <nav id="nav-menu">
+        <nav id="nav-menu" aria-label="Main navigation">
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
@@ -32,68 +29,91 @@
         </nav>
     </header>
 
-    <section id="about" class="about">
-        <div class="intro">
-            <h1>Hello, I'm <span>Pruthvi N.U</span></h1>
-            <h3>Computer Science Engineering Student</h3>
+    <main>
+        <section id="about" class="about">
+            <div class="intro">
+                <h1>Hello, I'm <span>Pruthvi N.U</span></h1>
+                <h3>Computer Science Engineering Student</h3>
+                <p>
+                    I am passionate about learning new technologies
+                    and building creative projects. Currently,
+                    I am learning web development and improving
+                    my programming skills.
+                </p>
+                <a href="#projects" class="btn">View My Projects</a>
+            </div>
+            <div class="profile">
+                <img src="pruthvi.jpeg" alt="Portrait of Pruthvi N.U">
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>My Skills</h2>
+            <div class="skills">
+                <div>HTML</div>
+                <div>CSS</div>
+                <div>JavaScript</div>
+                <div>Git &amp; GitHub</div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>My Projects</h2>
+            <div class="filters" aria-label="Filter projects">
+                <button class="filter-btn active" type="button" data-filter="All">All</button>
+                <button class="filter-btn" type="button" data-filter="HTML/CSS">HTML/CSS</button>
+                <button class="filter-btn" type="button" data-filter="JavaScript">JavaScript</button>
+            </div>
+            <div class="projects" id="project-list"></div>
+        </section>
+
+        <section id="github-repos">
+            <h2>My GitHub Repositories</h2>
+            <p class="section-description">Explore my latest public projects on GitHub.</p>
+            <div class="repo-filter">
+                <label for="language-filter">Filter by language:</label>
+                <select id="language-filter">
+                    <option value="All">All Languages</option>
+                </select>
+            </div>
+            <p id="repo-status" role="status" aria-live="polite">Loading repositories...</p>
+            <div class="repo-grid" id="repo-list"></div>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Me</h2>
             <p>
-                I am passionate about learning new technologies
-                and building creative projects. Currently,
-                I am learning web development and improving
-                my programming skills.
+                Email:
+                <a href="mailto:pruthvinu20@gmail.com">pruthvinu20@gmail.com</a>
             </p>
-            <a href="#projects" class="btn">View My Projects</a>
-        </div>
 
-        <div class="profile">
-            <img src="pruthvi.jpeg" alt="My Profile Photo">
-        </div>
-    </section>
+            <form id="contact-form" novalidate>
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name"
+                        autocomplete="name" aria-describedby="name-error">
+                    <small class="error" id="name-error"></small>
+                </div>
 
-    <section id="skills">
-        <h2>My Skills</h2>
-        <div class="skills">
-            <div>HTML</div>
-            <div>CSS</div>
-            <div>JavaScript</div>
-            <div>Git &amp; GitHub</div>
-        </div>
-    </section>
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input type="email" id="email" name="email"
+                        autocomplete="email" aria-describedby="email-error">
+                    <small class="error" id="email-error"></small>
+                </div>
 
-    <section id="projects">
-        <h2>My Projects</h2>
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message" name="message"
+                        aria-describedby="message-error"></textarea>
+                    <small class="error" id="message-error"></small>
+                </div>
 
-        <div class="filters">
-            <button class="filter-btn active" data-filter="All">All</button>
-            <button class="filter-btn" data-filter="HTML/CSS">HTML/CSS</button>
-            <button class="filter-btn" data-filter="JavaScript">JavaScript</button>
-        </div>
-
-        <div class="projects" id="project-list"></div>
-    </section>
-
-    <section id="github-repos">
-        <h2>My GitHub Repositories</h2>
-        <p class="section-description">Explore my latest public projects on GitHub.</p>
-
-        <div class="repo-filter">
-            <label for="language-filter">Filter by language:</label>
-            <select id="language-filter">
-                <option value="All">All Languages</option>
-            </select>
-        </div>
-
-        <p id="repo-status" role="status">Loading...</p>
-        <div class="repo-grid" id="repo-list"></div>
-    </section>
-
-    <section id="contact">
-        <h2>Contact Me</h2>
-        <p>
-            Email:
-            <a href="mailto:pruthvinu20@gmail.com">pruthvinu20@gmail.com</a>
-        </p>
-    </section>
+                <button type="submit">Send Message</button>
+                <p id="form-status" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
 
     <footer>
         <p>© 2026 Pruthvi N.U. All Rights Reserved.</p>

@@ -55,8 +55,7 @@ const filterButtons = document.querySelectorAll(".filter-btn");
 
 filterButtons.forEach(function(button) {
     button.addEventListener("click", function() {
-        const selectedFilter = button.dataset.filter;
-        renderProjects(selectedFilter);
+        renderProjects(button.dataset.filter);
 
         filterButtons.forEach(function(btn) {
             btn.classList.remove("active");
@@ -73,9 +72,12 @@ const navMenu = document.querySelector("#nav-menu");
 
 menuButton.addEventListener("click", function() {
     navMenu.classList.toggle("open");
-
     const isOpen = navMenu.classList.contains("open");
     menuButton.setAttribute("aria-expanded", isOpen);
+    menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
 });
 
 const navLinks = document.querySelectorAll("#nav-menu a");
@@ -84,6 +86,7 @@ navLinks.forEach(function(link) {
     link.addEventListener("click", function() {
         navMenu.classList.remove("open");
         menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation menu");
     });
 });
 
@@ -103,14 +106,12 @@ function applyTheme(theme) {
     }
 }
 
-// Read the saved theme. If no theme is saved, use dark mode.
 const savedTheme = localStorage.getItem("portfolioTheme") || "dark";
 applyTheme(savedTheme);
 
 themeButton.addEventListener("click", function() {
     const isLight = document.body.classList.contains("light");
     const newTheme = isLight ? "dark" : "light";
-
     applyTheme(newTheme);
     localStorage.setItem("portfolioTheme", newTheme);
 });
@@ -125,7 +126,7 @@ const languageFilter = document.querySelector("#language-filter");
 let githubRepos = [];
 
 async function loadRepos() {
-    repoStatus.textContent = "Loading...";
+    repoStatus.textContent = "Loading repositories...";
     repoList.innerHTML = "";
 
     try {
@@ -139,7 +140,6 @@ async function loadRepos() {
 
         const repos = await response.json();
 
-        // Keep public repositories and show the most recently updated first.
         githubRepos = repos
             .filter(function(repo) {
                 return !repo.fork;
@@ -155,8 +155,6 @@ async function loadRepos() {
 
         fillLanguageFilter(githubRepos);
         renderRepos();
-
-        repoStatus.textContent = `Showing ${githubRepos.length} public repositories.`;
     } catch (error) {
         repoStatus.textContent =
             "Sorry, repositories could not be loaded. Please try again later.";
@@ -198,7 +196,7 @@ function renderRepos() {
         return;
     }
 
-    repoStatus.textContent = `Showing ${filteredRepos.length} repositories.`;
+    repoStatus.textContent = `Showing ${filteredRepos.length} public repositories.`;
 
     filteredRepos.forEach(function(repo) {
         const card = document.createElement("article");
@@ -212,9 +210,8 @@ function renderRepos() {
 
         const details = document.createElement("div");
         details.classList.add("repo-details");
-
-        const language = repo.language || "Not specified";
-        details.textContent = `Language: ${language} | ⭐ Stars: ${repo.stargazers_count}`;
+        details.textContent =
+            `Language: ${repo.language || "Not specified"} | ⭐ Stars: ${repo.stargazers_count}`;
 
         const link = document.createElement("a");
         link.href = repo.html_url;
@@ -228,6 +225,67 @@ function renderRepos() {
 }
 
 languageFilter.addEventListener("change", renderRepos);
-
-// Start loading repositories when the page opens.
 loadRepos();
+
+// -------------------- WEEK 4: CONTACT FORM VALIDATION --------------------
+
+const contactForm = document.querySelector("#contact-form");
+const nameInput = document.querySelector("#name");
+const emailInput = document.querySelector("#email");
+const messageInput = document.querySelector("#message");
+const formStatus = document.querySelector("#form-status");
+
+function showFieldError(input, message) {
+    const errorElement = document.querySelector(`#${input.id}-error`);
+    errorElement.textContent = message;
+    input.setAttribute("aria-invalid", message ? "true" : "false");
+}
+
+contactForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    // Clear old messages before checking the form again.
+    showFieldError(nameInput, "");
+    showFieldError(emailInput, "");
+    showFieldError(messageInput, "");
+    formStatus.textContent = "";
+    formStatus.className = "";
+
+    let isValid = true;
+
+    if (nameInput.value.trim() === "") {
+        showFieldError(nameInput, "Please enter your name.");
+        isValid = false;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(emailInput.value.trim())) {
+        showFieldError(emailInput, "Please enter a valid email address.");
+        isValid = false;
+    }
+
+    if (messageInput.value.trim().length < 20) {
+        showFieldError(messageInput, "Your message must contain at least 20 characters.");
+        isValid = false;
+    }
+
+    if (!isValid) {
+        formStatus.textContent = "Please correct the highlighted fields and try again.";
+        formStatus.classList.add("failure");
+
+        const firstInvalidField = contactForm.querySelector('[aria-invalid="true"]');
+        if (firstInvalidField) {
+            firstInvalidField.focus();
+        }
+        return;
+    }
+
+    formStatus.textContent =
+        "Thank you! Your form has been validated successfully. (Demo only — no email was sent.)";
+    formStatus.classList.add("success");
+    contactForm.reset();
+
+    [nameInput, emailInput, messageInput].forEach(function(input) {
+        input.setAttribute("aria-invalid", "false");
+    });
+});

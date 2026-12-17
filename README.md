@@ -1,18 +1,28 @@
 # Pruthvi's Portfolio
 
-Hi! I'm Pruthvi N.U, a Computer Science Engineering student passionate about web development and learning new technologies.
+A responsive personal portfolio built with HTML, CSS and JavaScript.
 
-## About
-This is my personal portfolio website showcasing my introduction and projects.
+## Features
+- Responsive layout and mobile navigation
+- Project cards and category filters
+- Dark/light theme saved in localStorage
+- Live public GitHub repository cards and language filter
+- Contact form with client-side validation
+- Keyboard focus styles and accessible form status messages
 
-## Technologies Used
-- HTML
-- CSS
+## Live website
+https://pruthvinu20-cmd.github.io/Pruthvi-portfolio/
 
-## Projects
-- CarbonWise-AI
-- Find Your People
-- Hospital Management System
+## Run locally
+Open `index.html` in a browser. For GitHub API requests, use a local development server if your browser restricts local file requests.
 
-## Contact
-Email: pruthvinu20@gmail.com
+## Contact form note
+The form validates the entered information in the browser. It is a demonstration and does not send email to a server.
+
+## Files
+- `index.html` — page structure
+- `style.css` — layout and design
+- `script.js` — interactions, GitHub API and form validation
+
+## What I learned
+I practised JavaScript form validation, accessible labels and error messages, keyboard focus styles, API data loading, theme preferences and deploying a static website.
